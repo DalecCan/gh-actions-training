@@ -13,3 +13,10 @@ jobs:
       - run: ls -l
       - uses: actions/checkout@v5
       - run: ls -l
+    greet:
+        env:
+            MY_ENV: "John Doe"
+      - name: Run a multi-line script
+        run: |
+          echo "Hello $MY_ENV"
+          echo "Hello $GITHUB_ACTOR"
