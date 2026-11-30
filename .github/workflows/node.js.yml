@@ -26,14 +26,10 @@ jobs:
       with:
         node-version: ${{ matrix.node-version }}
         cache: 'npm'
-    - run: npm ci
-    - run: npm run build --if-present
-    - run: npm test
     - name: Vitest Coverage Report
-  # You may pin to the exact commit or the version.
-  # uses: davelosert/vitest-coverage-report-action@3c054a2d2e2ca45446417ad5d6d5eb33092af8f1
-        uses: davelosert/vitest-coverage-report-action@v2.12.1
-  with:
+        # You may pin to the exact commit or the version.
+        # uses: davelosert/vitest-coverage-report-action@3c054a2d2e2ca45446417ad5d6d5eb33092af8f1
+          uses: davelosert/vitest-coverage-report-action@v2.12.1with:
     # A github access token with permissions to write to issues. Uses secrets.GITHUB_TOKEN by default.
     github-token: # optional, default is ${{ github.token }}
     # The path to the vite config file. By default, looks for paths by the pattern "vite[st].config.{t|mt|ct|j|mj|cj}s".
@@ -66,4 +62,8 @@ jobs:
     threshold-icons: # optional, default is 
     # Number of decimal places to show in comparison percentages. This is especially useful in large projects where even small percentage changes can represent significant coverage differences, such as entire test suites being added or removed. Uses 2 by default.
     comparison-decimal-places: # optional, default is 2
+
+        - run: npm ci
+        - run: npm run build --if-present
+        - run: npm test
     
